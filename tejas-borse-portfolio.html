@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tejas Borse - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #fbf8f3;
+            --text: #2c2c2c;
+            --accent: #c44536;
+            --secondary: #4a90e2;
+            --light: #f5f2ed;
+        }
+
+        body {
+            font-family: 'Crimson Text', serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 2rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(251, 248, 243, 0.98);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 3rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        nav a:hover::before {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 8rem;
+            padding: 4rem;
+            min-height: 85vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            opacity: 0.08;
+            border-radius: 50%;
+            top: 50%;
+            right: -200px;
+            transform: translateY(-50%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 7vw, 4.5rem);
+            font-weight: 400;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        .hero-accent {
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: #666;
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 0.75rem 2rem;
+            border: 2px solid var(--text);
+            background: transparent;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            font-family: 'Crimson Text', serif;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background: var(--text);
+            color: var(--bg);
+        }
+
+        .hero-image {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-image::after {
+            content: '';
+            display: block;
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            background: linear-gradient(135deg, var(--light), var(--bg));
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 4px;
+            animation: slideIn 0.8s ease;
+        }
+
+        /* Featured Work Section */
+        .featured {
+            padding: 6rem 4rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 3rem;
+            max-width: 800px;
+        }
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 3rem;
+        }
+
+        .featured-item {
+            animation: fadeInUp 0.8s ease forwards;
+            opacity: 0;
+        }
+
+        .featured-item:nth-child(1) { animation-delay: 0.1s; }
+        .featured-item:nth-child(2) { animation-delay: 0.2s; }
+        .featured-item:nth-child(3) { animation-delay: 0.3s; }
+
+        .item-number {
+            font-size: 4rem;
+            font-weight: 300;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+
+        .item-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 400;
+        }
+
+        .item-description {
+            color: #666;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        /* About Section */
+        .about {
+            padding: 6rem 4rem;
+            background: var(--light);
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-content h2 {
+            font-size: 2.5rem;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .about-content p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem;
+            text-align: center;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--accent);
+        }
+
+        .social-links a:hover::after {
+            width: 100%;
+        }
+
+        footer p {
+            color: #999;
+            font-size: 0.85rem;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 1.5rem 2rem;
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 2rem;
+                min-height: 70vh;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .about {
+                grid-template-columns: 1fr;
+                padding: 3rem 2rem;
+            }
+
+            .featured, .about {
+                padding: 3rem 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">Tejas Borse</div>
+        <ul>
+            <li><a href="#work">Focus Areas</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Tejas <span class="hero-accent">Borse</span></h1>
+            <p>I am from a life sciences background, committed to giving my best for human civilization. Bridging science with innovation to create meaningful impact in the world.</p>
+            <button class="cta-button" onclick="scrollToSection('contact')">Get In Touch</button>
+        </div>
+        <div class="hero-image"></div>
+    </section>
+
+    <section class="featured" id="work">
+        <div class="section-label">Focus Areas</div>
+        <h2 class="section-title">Exploring the intersection of science and innovation</h2>
+        <div class="featured-grid">
+            <div class="featured-item">
+                <div class="item-number">01</div>
+                <h3 class="item-title">Life Sciences Research</h3>
+                <p class="item-description">Deep expertise in biological sciences and research methodologies, exploring solutions that can positively impact human health and wellbeing.</p>
+            </div>
+            <div class="featured-item">
+                <div class="item-number">02</div>
+                <h3 class="item-title">Scientific Innovation</h3>
+                <p class="item-description">Translating complex scientific concepts into practical applications that address real-world challenges and contribute to societal progress.</p>
+            </div>
+            <div class="featured-item">
+                <div class="item-number">03</div>
+                <h3 class="item-title">Human-Centered Solutions</h3>
+                <p class="item-description">Committed to developing sustainable and ethical approaches that prioritize human welfare and create lasting positive impact.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="about-content">
+            <h2>Committed to Impact</h2>
+            <p>My journey in life sciences has shaped my perspective on what matters most—the intersection of scientific discovery and human welfare. I believe in the power of knowledge applied with purpose.</p>
+            <p>Every endeavor is guided by a simple principle: how can this contribute to the betterment of human civilization? Whether through research, collaboration, or innovation, I'm dedicated to making a tangible difference.</p>
+        </div>
+        <div style="aspect-ratio: 3/4; background: linear-gradient(135deg, #c44536, #4a90e2); opacity: 0.1; border-radius: 4px;"></div>
+    </section>
+
+    <footer id="contact">
+        <h2 style="font-size: 2rem; margin-bottom: 1.5rem; font-weight: 400;">Let's Connect</h2>
+        <div class="social-links">
+            <a href="mailto:your.email@example.com">Email</a>
+            <a href="https://twitter.com" target="_blank">Twitter</a>
+            <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+            <a href="https://github.com" target="_blank">GitHub</a>
+        </div>
+        <p>&copy; 2024 Tejas Borse. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            element.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const href = link.getAttribute('href');
+                if (href.startsWith('#')) {
+                    e.preventDefault();
+                    scrollToSection(href.substring(1));
+                }
+            });
+        });
+    </script>
+</body>
+</html>
